@@ -1,0 +1,35 @@
+name: Etapa do compilador
+description: Registro de uma etapa do trabalho
+title: "[Etapa N] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: secao
+    attributes:
+      label: Seção do enunciado
+      placeholder: "23.N"
+    validations:
+      required: true
+  - type: input
+    id: responsavel
+    attributes:
+      label: "Responsável e revisor"
+  - type: textarea
+    id: tarefas
+    attributes:
+      label: O que fazer
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critério de aceite
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Evidências
+      description: Comandos executados e prints da saída.

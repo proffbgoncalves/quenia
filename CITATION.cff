@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Se este trabalho foi útil, cite-o usando os metadados abaixo."
+title: "Compilador Quenya"
+type: software
+authors:
+  - family-names: "Rocha de Andrade"
+    given-names: "Pedro Henrique"
+  - family-names: "Felizardo da Silva"
+    given-names: "Joana"
+repository-code: "https://github.com/proffbgoncalves/quenia"
+license: MIT
