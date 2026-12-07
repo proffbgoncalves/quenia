@@ -1,0 +1,8 @@
+tamna {}
+carma toldo somar(toldo primeiro, toldo segundo) {
+    entulessë primeiro + segundo;
+}
+yesta {}
+carda {
+    toldo r = somar(1, 2);
+}
