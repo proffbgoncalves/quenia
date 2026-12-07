@@ -54,6 +54,12 @@ Todos os prompts da sessão, em ordem, transcritos como foram digitados.
 15. Lembrando que estamos fazendo em linux, mas deve funcionar também em MacOS e Windows 11
 
 16. Essa prints entram na documentação do repositorio e no relatex;  Ao atualizar o uso de ia, deixe os prompts juntos da sessão, para facilitar preencher o formulário. Lance os comandos agora para eu fazer
+
+17. Abra os PNGs pra mim por favor;
+
+18. Nao, tem que ser direto no NetBeans, ou a parser tree q vc tinha aberto agr pouco. Podia ja deixar no texto do issue!
+
+19. Na verdade é no comentário de revisão do PR. o Issue apenas trata como tarefa para ser feita.
 ````
 
 ### Outputs
@@ -63,7 +69,7 @@ Todos os prompts da sessão, em ordem, transcritos como foram digitados.
 | Código | `Main.java` passou a aceitar um arquivo `.qya` como argumento |
 | Exemplos | `CompiladorQuenya/exemplos/ast/`: `precedencia.qya`, `laco.qya`, `funcao.qya` |
 | Scripts | `scripts/Verificar.java` (verificação local, no lugar de um workflow de CI não publicado) e `scripts/Arvore.java` (árvore do parser em janela) |
-| Evidências | `docs/evidencias/etapa-3/`: AST (imagens montadas a partir da saída real) e árvores do parser (desenhadas pelo ANTLR) |
+| Evidências | `docs/evidencias/etapa-3/`: AST (imagens montadas a partir da saída real) e capturas da janela de árvore do parser do ANTLR |
 | Documentação | `README.md` no template acadêmico do autor, notas em `docs/`, arquivos padrão, templates e rodapé |
 | Entrega | textos de issues, PRs e releases, passo a passo e trecho LaTeX para o relatório |
 | Revisão | etapa 3 conferida contra a seção 23.3: build, as três demonstrações, o exemplo da seção 25.1 e um programa com erro de sintaxe |

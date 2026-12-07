@@ -31,7 +31,7 @@ Para ver a árvore do parser em janela: `java scripts/Arvore.java arquivo.qya`, 
 
 ## Demonstrações
 
-Cada caso mostra a AST impressa pelo programa e a árvore do parser desenhada pelo ANTLR, para comparação. Os comandos `mvn` rodam dentro de `CompiladorQuenya`.
+Cada caso mostra a AST impressa pelo programa e a captura da janela de árvore do parser do ANTLR, para comparação. Os comandos `mvn` rodam dentro de `CompiladorQuenya`.
 
 ### Expressão com precedência
 
