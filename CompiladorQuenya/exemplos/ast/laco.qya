@@ -1,0 +1,10 @@
+tamna {}
+yesta {}
+carda {
+    ter (toldo i = 0; i < 3; i = i + 1) {
+        qui i == 1 {
+            lelya;
+        }
+        á quet_metta i;
+    }
+}

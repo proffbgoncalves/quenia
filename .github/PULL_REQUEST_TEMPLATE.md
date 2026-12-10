@@ -4,6 +4,6 @@ Closes #
 
 ## Verificação
 
-- [ ] `mvn clean package` sem erros
+- [ ] `java scripts/Verificar.java` terminou em OK
 - [ ] Saída conferida com os exemplos
 - [ ] `CHANGELOG.md` atualizado

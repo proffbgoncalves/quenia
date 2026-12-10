@@ -5,7 +5,15 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); uma versão
 ## [Não lançado]
 
 ### Adicionado
+- Etapa 3: nós da AST com posição, `ASTBuilder` e `ASTPrinter`.
+- `Main` aceita o caminho de um arquivo `.qya` como argumento.
+- Exemplos em `CompiladorQuenya/exemplos/ast/` e nota da etapa 3 com evidências.
+- `scripts/Verificar.java`: verificação local, sem CI.
+- `scripts/Arvore.java`: árvore do parser em janela.
 - Notas por etapa, registro de uso de IA, templates e arquivos padrão do repositório.
+
+### Alterado
+- Java 21 e geração de visitors no `pom.xml`.
 
 ## [0.2.0] - 2026-11-24
 
