@@ -1,0 +1,14 @@
+tamna {}
+carma toldo dobrar(toldo valor) {
+    entulessë valor * 2;
+}
+yesta {}
+carda {
+    ter (toldo i = 0; i < 4; i = i + 1) {
+        qui i == 2 {
+            hauta;
+        }
+        toldo d = dobrar(i);
+        á quet_metta d;
+    }
+}

@@ -1,12 +1,12 @@
-# Quenya: compilador para Arduino Mega 2560
+# Quenya: compilador (Etapas 1 a 4)
 
 [![Licença](https://img.shields.io/github/license/proffbgoncalves/quenia)](LICENSE)
 [![Estrelas](https://img.shields.io/github/stars/proffbgoncalves/quenia?style=flat&logo=github)](https://github.com/proffbgoncalves/quenia/stargazers)
-[![Status](https://img.shields.io/badge/status-em_andamento-informational)](#status)
+[![Status](https://img.shields.io/badge/status-conclu%C3%ADdo-brightgreen)](#status)
 
-Compilador da linguagem Quenya 1.0 para Arduino C++, em Java e ANTLR 4.
+Front-end completo do compilador da linguagem **Quenya 1.0** em Java 21 e ANTLR 4 — da análise léxica à análise semântica.
 
-[Resumo](#resumo) · [Começando](#começando) · [Reprodução](#reprodução-dos-resultados) · [Como usar](#como-usar) · [Como citar](#como-citar) · [Trabalhando no projeto](#trabalhando-no-projeto)
+[Resumo](#resumo) · [Começando](#começando) · [Como usar](#como-usar) · [Reprodução](#reprodução-dos-resultados) · [Metodologia](#metodologia) · [Como citar](#como-citar)
 
 ## Sumário
 
@@ -17,16 +17,10 @@ Compilador da linguagem Quenya 1.0 para Arduino C++, em Java e ANTLR 4.
 - [Como usar](#como-usar)
 - [Reprodução dos resultados](#reprodução-dos-resultados)
 - [Metodologia](#metodologia)
-- [Dados](#dados)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Trabalhando no projeto](#trabalhando-no-projeto)
 - [Status](#status)
 - [Como citar](#como-citar)
-- [Como contribuir](#como-contribuir)
-- [Código de conduta](#código-de-conduta)
-- [Segurança](#segurança)
-- [Suporte](#suporte)
-- [Estrelas e atividade](#estrelas-e-atividade)
 - [Autores](#autores)
 - [Contribuidores](#contribuidores)
 - [Agradecimentos](#agradecimentos)
@@ -35,7 +29,12 @@ Compilador da linguagem Quenya 1.0 para Arduino C++, em Java e ANTLR 4.
 
 ## Resumo
 
-Trabalho de Compiladores em dupla: um compilador construído por etapas, do texto Quenya até a análise semântica. Estão prontos o léxico, o sintático, a AST e a análise semântica (resolução de nomes e verificação de tipos, com 69 testes unitários em JUnit 5). A geração de Arduino C++ fica fora do escopo previsto.
+Trabalho final de Compiladores desenvolvido em dupla: um compilador construído por etapas, do código-fonte em Quenya até a análise semântica completa. O projeto foi entregue e finalizado em **23/12/2026** na **Etapa 4 (`v0.4.0`)**, contemplando:
+
+1. **Análise léxica** (`QuenyaLexer.g4`)
+2. **Análise sintática** (`QuenyaParser.g4`)
+3. **Árvore sintática abstrata** (`AST`, `ASTBuilder`, `ASTPrinter`)
+4. **Análise semântica** em duas passadas (`ResolvedorNomes` e `VerificadorTipos`) com suíte de testes automatizados em JUnit 5
 
 ## Contexto
 
@@ -44,46 +43,46 @@ Trabalho de Compiladores em dupla: um compilador construído por etapas, do text
 | Instituição | Instituto Federal Fluminense |
 | Curso e disciplina | Engenharia de Computação · Compiladores |
 | Período | 6º período, 2026 |
-| Professor ou orientador | Prof. Fabrício Barros Gonçalves |
-| Autor | Pedro Henrique Rocha de Andrade e Joana Felizardo |
-| Enunciado ou edital | Especificação da linguagem Quenya com paralelo Arduino |
+| Professor orientador | Prof. Fabrício Barros Gonçalves |
+| Autores | Pedro Henrique Rocha de Andrade e Joana Felizardo |
+| Versão final | `v0.4.0` (entregue em 23/12/2026) |
 
 ### O nome
 
-Quenya é uma das línguas élficas criadas por J. R. R. Tolkien para o universo de O Senhor dos Anéis, o "alto-élfico" falado pelos elfos em Valinor. Na Terceira Era já sobrevivia só em cantos, cerimônias e saber antigo, num papel parecido com o do latim; o lamento de Galadriel, "Namárië", é o texto mais conhecido. A linguagem deste trabalho é de programação e toma emprestadas palavras com esse sabor: `yesta` (começo) é o `setup`, `carda` é o `loop` e `nótë` (número) é um inteiro.
+Quenya é uma das línguas élficas criadas por J. R. R. Tolkien para o universo de *O Senhor dos Anéis*, o "alto-élfico" falado pelos elfos em Valinor. Na Terceira Era já sobrevivia só em cantos, cerimônias e saber antigo, num papel parecido com o do latim; o lamento de Galadriel, "Namárië", é o texto mais conhecido. A linguagem deste trabalho é de programação e toma emprestadas palavras com esse sabor: `yesta` (começo) é o `setup`, `carda` é o `loop` e `nótë` (número) é um inteiro.
 
-### Objetivos
+### Objetivos alcançados
 
-1. Reconhecer programas Quenya e apontar erros com linha e coluna.
-2. Representar o programa em uma AST validada, base para gerar código.
+1. Reconhecer programas Quenya e reportar erros léxicos, sintáticos e semânticos com linha e coluna.
+2. Construir uma AST limpa a partir da árvore do parser.
+3. Validar nomes, escopos, tipos, larguras, constantes, laços, vetores, recursos e retornos via análise semântica em duas passadas.
 
 ## Tecnologias
 
 ![Java_21](https://img.shields.io/badge/Java_21-ED8B00?style=flat&logo=openjdk&logoColor=white)
 ![ANTLR_4](https://img.shields.io/badge/ANTLR_4-EC1C24?style=flat&logo=antlr&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat&logo=apachemaven&logoColor=white)
-![Arduino_Mega](https://img.shields.io/badge/Arduino_Mega-00878F?style=flat&logo=arduino&logoColor=white)
+![JUnit_5](https://img.shields.io/badge/JUnit_5-25A162?style=flat&logo=junit5&logoColor=white)
 ![Mermaid](https://img.shields.io/badge/Mermaid-FF3670?style=flat&logo=mermaid&logoColor=white)
 
-## Começando
+Detalhes sobre a stack e o uso transparente de ferramentas de IA para validação e produtividade estão em [docs/tecnologias-e-uso-de-ia.md](docs/tecnologias-e-uso-de-ia.md).
 
-Tempo estimado: 10 minutos.
+## Começando
 
 ### Pré-requisitos
 
 | Item | Versão testada |
 | :--- | :--- |
-| Sistema operacional | Windows, Linux ou macOS |
-| JDK e Maven | 21 e 3.9 (o NetBeans já inclui o Maven) |
+| Sistema operacional | Linux, Windows ou macOS |
+| JDK e Maven | Java 21 e Maven 3.9+ (o NetBeans já inclui o Maven) |
 | Git | 2.40 ou superior |
 
-### Instalação
+### Instalação e build
 
 ```bash
 git clone https://github.com/proffbgoncalves/quenia.git
-cd quenia
-cd CompiladorQuenya
-mvn clean package
+cd quenia/CompiladorQuenya
+mvn clean test
 ```
 
 ### Conferindo que funcionou
@@ -95,64 +94,64 @@ mvn -q compile exec:java "-Dexec.mainClass=br.edu.compiladores.quenya.Main" "-De
 Saída esperada:
 
 ```text
-Programa @1:0
-  setup: Bloco @2:6
-  loop: Bloco @3:6
-    comandos: Variavel @4:4
-...
+Análise semântica concluída sem erros.
 ```
 
 ## Como usar
 
-### Exemplo 1: imprimir a AST de um programa
+Todos os comandos abaixo partem do diretório `CompiladorQuenya/`.
+
+### Analisar um programa `.qya`
 
 ```bash
-mvn -q compile exec:java "-Dexec.mainClass=br.edu.compiladores.quenya.Main"
+mvn -q compile exec:java "-Dexec.mainClass=br.edu.compiladores.quenya.Main" "-Dexec.args=exemplos/ast/funcao.qya"
 ```
 
-Resultado: a árvore de `src/main/resources/avaliacao_aluno.qya`, com linha e coluna em cada nó. Todos os comandos partem de `CompiladorQuenya`.
+Sem argumentos, o compilador analisa o arquivo padrão `src/main/resources/avaliacao_aluno.qya`.
+
+### Exibir a AST antes da análise semântica
+
+```bash
+mvn -q compile exec:java "-Dexec.mainClass=br.edu.compiladores.quenya.Main" "-Dexec.args=exemplos/ast/precedencia.qya --ast"
+```
+
+### Rodar toda a suíte de testes (Etapas 1 a 4)
+
+```bash
+mvn test
+```
 
 ### Opções principais
 
-| Opção | Padrão | Efeito |
+| Argumento | Padrão | Efeito |
 | :--- | :--- | :--- |
-| `"-Dexec.args=arquivo.qya"` | `avaliacao_aluno.qya` | escolhe o programa analisado |
+| `<arquivo.qya>` | `avaliacao_aluno.qya` | seleciona o programa Quenya a compilar |
+| `--ast` (2º argumento) | desativado | imprime a AST com linha e coluna antes da análise semântica |
 
 ## Reprodução dos resultados
 
-Cada figura e tabela do relatório pode ser regenerada com um comando. Detalhes de ambiente, sementes e tempo de execução em [guia de reprodutibilidade](docs/etapa-3-ast.md).
-
-| Resultado | Comando | Saída | Tempo estimado |
-| :--- | :--- | :--- | :--- |
-| AST com precedência | `mvn -q compile exec:java "-Dexec.mainClass=br.edu.compiladores.quenya.Main" "-Dexec.args=exemplos/ast/precedencia.qya"` | `terminal` | segundos |
-| AST de laço e de função | `mvn -q compile exec:java "-Dexec.mainClass=br.edu.compiladores.quenya.Main" "-Dexec.args=exemplos/ast/laco.qya"` | `terminal` | segundos |
-
-Hardware usado nas medições: não se aplica, não há medições.
+| Resultado | Comando (em `CompiladorQuenya/`) |
+| :--- | :--- |
+| Suíte completa de testes (etapas 1 a 4) | `mvn clean test` |
+| AST + semântica de precedência | `mvn -q compile exec:java "-Dexec.mainClass=br.edu.compiladores.quenya.Main" "-Dexec.args=exemplos/ast/precedencia.qya --ast"` |
+| AST + semântica de laço | `mvn -q compile exec:java "-Dexec.mainClass=br.edu.compiladores.quenya.Main" "-Dexec.args=exemplos/ast/laco.qya --ast"` |
+| AST + semântica de função | `mvn -q compile exec:java "-Dexec.mainClass=br.edu.compiladores.quenya.Main" "-Dexec.args=exemplos/ast/funcao.qya --ast"` |
 
 ## Metodologia
 
-Cada etapa consome a saída da anterior. O enunciado é a referência e cada entrega vira um pull request e um release.
+Cada etapa consome a saída da anterior, com entregas versionadas por pull request e release.
 
 ```mermaid
 flowchart LR
-    Q[".qya"] --> L["1. Léxico"] --> P["2. Sintático"] --> A["3. AST"] --> S["4. Semântica"] --> R["5. Representação"] -.-> C["6. Arduino C++"]
+    Q[".qya"] --> L["1. Léxico"] --> P["2. Sintático"] --> A["3. AST"] --> S["4. Semântica"]
 ```
 
-| Etapa | Nota |
-| :--- | :--- |
-| 1. Léxico | [docs/etapa-1-lexico.md](docs/etapa-1-lexico.md) |
-| 2. Sintático | [docs/etapa-2-sintatico.md](docs/etapa-2-sintatico.md) |
-| 3. AST | [docs/etapa-3-ast.md](docs/etapa-3-ast.md) |
-| 4. Semântica | [docs/etapa-4-semantica.md](docs/etapa-4-semantica.md) |
-| 5. Representação | [docs/etapa-5-representacao.md](docs/etapa-5-representacao.md) |
-
-## Dados
-
-| Conjunto | Origem | Licença | Como obter |
-| :--- | :--- | :--- | :--- |
-| Programas `.qya` de avaliação e demonstração | escritos para o trabalho | MIT | já estão no repositório |
-
-Dados sensíveis ou grandes não ficam no repositório; o comando de obtenção está em [guia de reprodutibilidade](docs/etapa-3-ast.md).
+| Etapa | Release | Nota técnica |
+| :--- | :--- | :--- |
+| 1. Léxico | [v0.1.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.1.0) | [docs/etapa-1-lexico.md](docs/etapa-1-lexico.md) |
+| 2. Sintático | [v0.2.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.2.0) | [docs/etapa-2-sintatico.md](docs/etapa-2-sintatico.md) |
+| 3. AST | [v0.3.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.3.0) | [docs/etapa-3-ast.md](docs/etapa-3-ast.md) |
+| 4. Semântica | [v0.4.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.4.0) | [docs/etapa-4-semantica.md](docs/etapa-4-semantica.md) |
 
 ## Estrutura do repositório
 
@@ -161,84 +160,39 @@ quenia/
 ├── CompiladorQuenya/
 │   ├── src/main/antlr4/   QuenyaLexer.g4 e QuenyaParser.g4
 │   ├── src/main/java/     Main.java, ast/ e analise/semantica/
-│   ├── src/test/java/     testes unitários em JUnit 5 (nomes e tipos)
-│   └── exemplos/ast/      programas das demonstrações
-├── docs/                  notas por etapa, evidências e uso de IA
-├── scripts/               verificação local e árvore em janela
+│   ├── src/test/java/     testes JUnit 5 (etapas 1 a 4)
+│   └── exemplos/ast/      programas de demonstração em Quenya
+├── docs/                  notas das etapas 1 a 4, evidências e tecnologias/IA
+├── scripts/               verificação local e árvore do parser em janela
 └── CITATION.cff           metadados de citação
 ```
 
 ## Trabalhando no projeto
 
-### Ambiente de desenvolvimento
-
-```bash
-cd CompiladorQuenya && mvn generate-sources
-```
-
-### Fluxo de trabalho
-
-1. Crie uma branch a partir de `main`: `git checkout -b feat/<assunto-curto>`.
-2. Faça commits pequenos no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/).
-3. Rode `java scripts/Verificar.java` antes de abrir o pull request (veja [SETUP.md](SETUP.md#verificação-local)).
-4. Abra o pull request com o modelo do repositório e vincule a issue.
-
-### Convenções
-
-- As evidências vêm da saída real dos comandos da tabela de reprodução.
-- Dependências com versão fixada em `CompiladorQuenya/pom.xml`.
-- Uso de IA registrado em [docs/uso-de-ia.md](docs/uso-de-ia.md).
+Instruções de ambiente e verificação local estão em [SETUP.md](SETUP.md). Regras de contribuição, segurança, suporte e código de conduta estão em [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [SUPPORT.md](SUPPORT.md) e [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Status
 
-Prazo da etapa 4: 18/12/2026.
+Projeto **concluído e entregue em 23/12/2026**.
 
-- [x] Etapa 1: léxico ([v0.1.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.1.0))
-- [x] Etapa 2: sintático ([v0.2.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.2.0))
-- [x] Etapa 3: AST
-- [x] Etapa 4: análise semântica
-- [ ] Etapa 5: representação para geração de código
+- [x] Etapa 1: análise léxica ([v0.1.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.1.0))
+- [x] Etapa 2: análise sintática ([v0.2.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.2.0))
+- [x] Etapa 3: árvore sintática abstrata ([v0.3.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.3.0))
+- [x] Etapa 4: análise semântica ([v0.4.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.4.0))
 
 ## Como citar
 
-Se este trabalho ajudou a sua pesquisa, cite-o. O GitHub mostra o botão "Cite this repository" a partir de [CITATION.cff](CITATION.cff).
+Se este trabalho ajudou os seus estudos, cite-o usando os metadados de [CITATION.cff](CITATION.cff):
 
 ```bibtex
 @software{quenya2026,
   author  = {Pedro Henrique Rocha de Andrade e Joana Felizardo},
-  title   = {Quenya: compilador para Arduino Mega 2560},
+  title   = {Quenya: compilador em Java e ANTLR 4},
   year    = {2026},
   url     = {https://github.com/proffbgoncalves/quenia},
-  version = {0.3.0}
+  version = {0.4.0}
 }
 ```
-
-## Como contribuir
-
-Contribuições são bem-vindas. Antes de começar, leia o [guia de contribuição](CONTRIBUTING.md).
-
-1. Abra uma issue descrevendo o problema ou a ideia.
-2. Crie uma branch a partir de `main`: `git checkout -b feat/<assunto-curto>`.
-3. Faça commits no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/).
-4. Abra o pull request e registre a mudança em [CHANGELOG.md](CHANGELOG.md).
-
-## Código de conduta
-
-Este projeto adota o [Código de Conduta](CODE_OF_CONDUCT.md). Ao participar, você concorda em segui-lo.
-
-## Segurança
-
-Não abra issue pública para vulnerabilidades. Siga o procedimento de [SECURITY.md](SECURITY.md) para reportar de forma confidencial.
-
-## Suporte
-
-Dúvidas e pedidos de ajuda: veja [SUPPORT.md](SUPPORT.md).
-
-## Estrelas e atividade
-
-[![Histórico de estrelas](https://api.star-history.com/svg?repos=proffbgoncalves/quenia&type=Date)](https://star-history.com/#proffbgoncalves/quenia&Date)
-
-[![Commits por mês](https://img.shields.io/github/commit-activity/m/proffbgoncalves/quenia?logo=github)](https://github.com/proffbgoncalves/quenia/graphs/commit-activity) [![Último commit](https://img.shields.io/github/last-commit/proffbgoncalves/quenia?logo=git&logoColor=white)](https://github.com/proffbgoncalves/quenia/commits) [![Issues](https://img.shields.io/github/issues/proffbgoncalves/quenia)](https://github.com/proffbgoncalves/quenia/issues) [![Pull requests](https://img.shields.io/github/issues-pr/proffbgoncalves/quenia)](https://github.com/proffbgoncalves/quenia/pulls)
 
 <div align="center">
 
@@ -255,48 +209,20 @@ Dúvidas e pedidos de ajuda: veja [SUPPORT.md](SUPPORT.md).
 
 [![Contribuidores](https://contrib.rocks/image?repo=proffbgoncalves/quenia)](https://github.com/proffbgoncalves/quenia/graphs/contributors)
 
-## Licença
-
-Código sob MIT (veja [LICENSE](LICENSE)). Texto e figuras sob CC BY 4.0, salvo indicação contrária. Dados de terceiros mantêm a licença de origem listada na seção [Dados](#dados).
-
 ## Agradecimentos
 
-Prof. Fabrício Barros Gonçalves, pelo enunciado e pela orientação.
+Prof. Fabrício Barros Gonçalves, pelo enunciado e pela orientação na disciplina de Compiladores (IFF).
 
 ## Referências
 
-1. GONÇALVES, F. B. Trabalho prático: especificação da linguagem Quenya com paralelo Arduino. IFF, 2026.
-2. PARR, T. The Definitive ANTLR 4 Reference. Pragmatic Bookshelf, 2013.
+1. GONÇALVES, F. B. Trabalho prático: especificação da linguagem Quenya. IFF, 2026.
+2. PARR, T. *The Definitive ANTLR 4 Reference*. Pragmatic Bookshelf, 2013.
 
 </div>
 
 ## Licença
 
-Distribuído sob a licença MIT. Texto completo do arquivo [LICENSE](LICENSE):
-
-```txt
-MIT License
-
-Copyright (c) 2026 Pedro Henrique Rocha de Andrade e Joana Felizardo
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para o texto completo.
 
 ---
 

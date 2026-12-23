@@ -1,0 +1,8 @@
+tamna {}
+carma toldo sem_retorno(toldo x) {
+    toldo y = x + 1;
+}
+yesta {}
+carda {
+    toldo r = sem_retorno(1);
+}

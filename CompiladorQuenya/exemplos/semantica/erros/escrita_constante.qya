@@ -1,0 +1,6 @@
+tamna {}
+tanca toldo LIMITE = 10;
+yesta {}
+carda {
+    LIMITE = 20;
+}

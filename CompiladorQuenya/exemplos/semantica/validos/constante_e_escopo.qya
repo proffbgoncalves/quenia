@@ -1,0 +1,7 @@
+tamna {}
+tanca toldo LIMITE = 10;
+yesta {}
+carda {
+    toldo total = 2 + LIMITE;
+    á quet_metta total;
+}

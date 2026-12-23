@@ -8,4 +8,7 @@ authors:
   - family-names: "Felizardo da Silva"
     given-names: "Joana"
 repository-code: "https://github.com/proffbgoncalves/quenia"
+version: "0.4.0"
+date-released: "2026-12-23"
 license: MIT
+

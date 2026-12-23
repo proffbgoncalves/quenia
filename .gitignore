@@ -1,4 +1,5 @@
 /CompiladorQuenya/target/
 .editorconfig
+.DS_Store
 docs/entrega
 docs/releases
