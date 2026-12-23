@@ -2,7 +2,15 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); uma versão `v0.N.0` por etapa.
 
-## [Não lançado]
+### Adicionado
+- Etapa 4: análise semântica em duas passadas (`tipo`, `simbolo`, `escopo`, `nomes` e `tipos`).
+- Testes unitários em JUnit 5 para resolução de nomes (16 testes) e verificação de tipos (53 testes).
+- Etapa 3: nós da AST com posição, `ASTBuilder` e `ASTPrinter`.
+...
+
+### Alterado
+- `Main.java`: integração das passadas de análise semântica, `ContadorDeErros` e flag opcional `--ast`.
+- Java 21 e geração de visitors no `pom.xml`.
 
 ### Adicionado
 - Etapa 3: nós da AST com posição, `ASTBuilder` e `ASTPrinter`.
