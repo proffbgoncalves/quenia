@@ -7,12 +7,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.antlr.v4.runtime.Token;
+import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
 
 public class ASTBuilder extends QuenyaParserBaseVisitor<No> {
 
     private Posicao pos(ParserRuleContext ctx) {
         return new Posicao(ctx.getStart().getLine(), ctx.getStart().getCharPositionInLine());
+    }
+
+    // Nome simbolico do token (INT_TYPE, PLUS, DIGITAL_WRITE...)
+    private String simbolo(Token token) {
+        return QuenyaParser.VOCABULARY.getSymbolicName(token.getType());
     }
 
     private Expressao expr(ParserRuleContext ctx) {
@@ -61,8 +68,8 @@ public class ASTBuilder extends QuenyaParserBaseVisitor<No> {
     @Override
     public No visitDeclaracaoRecurso(QuenyaParser.DeclaracaoRecursoContext ctx) {
         QuenyaParser.ReferenciaPinoContext pino = ctx.referenciaPino();
-        return new Recurso(pos(ctx), ctx.tipoRecurso().getText(), ctx.ID().getText(),
-                pino.getStart().getText(), pino.INT_LITERAL().getText(), exprOpcional(ctx.expressao()));
+        return new Recurso(pos(ctx), simbolo(ctx.tipoRecurso().getStart()), ctx.ID().getText(),
+                simbolo(pino.getStart()), pino.INT_LITERAL().getText(), exprOpcional(ctx.expressao()));
     }
 
     @Override
@@ -82,7 +89,7 @@ public class ASTBuilder extends QuenyaParserBaseVisitor<No> {
         QuenyaParser.TipoRetornoContext r = ctx.tipoRetorno();
         Tipo retorno = r.tipo() != null
                 ? tipo(r.tipo())
-                : new Tipo(pos(r), r.getText(), Optional.empty(), Optional.empty());
+                : new Tipo(pos(r), "VOID", Optional.empty(), Optional.empty());
         List<Parametro> parametros = new ArrayList<>();
         if (ctx.listaParametros() != null) {
             for (QuenyaParser.ParametroContext p : ctx.listaParametros().parametro()) {
@@ -105,7 +112,7 @@ public class ASTBuilder extends QuenyaParserBaseVisitor<No> {
                 .map(l -> l.INT_LITERAL().getText());
         Optional<String> tamanho = Optional.ofNullable(vetor)
                 .map(v -> v.INT_LITERAL().getText());
-        return new Tipo(pos(ctx), escalar.getStart().getText(), largura, tamanho);
+        return new Tipo(pos(ctx), simbolo(escalar.getStart()), largura, tamanho);
     }
 
     @Override
@@ -138,7 +145,7 @@ public class ASTBuilder extends QuenyaParserBaseVisitor<No> {
             Optional<Bloco> padrao = ctx.ELSE() != null ? Optional.of(bloco(ctx.bloco(0))) : Optional.empty();
             return new Escolha(pos(ctx), expr(ctx.expressao()), casos, padrao);
         }
-        // DO antes de WHILE: o comando "do ... while" contem os dois tokens
+        
         if (ctx.DO() != null) return new FacaEnquanto(pos(ctx), bloco(ctx.bloco(0)), expr(ctx.expressao()));
         if (ctx.WHILE() != null) return new Enquanto(pos(ctx), expr(ctx.expressao()), bloco(ctx.bloco(0)));
         if (ctx.FOR() != null) {
@@ -168,7 +175,7 @@ public class ASTBuilder extends QuenyaParserBaseVisitor<No> {
             return new ChamadaComando(pos(ctx), chamada);
         }
         Optional<String> recurso = Optional.ofNullable(ctx.ID()).map(TerminalNode::getText);
-        return new Acao(pos(ctx), ctx.getStart().getText(), List.of(expr(ctx.expressao())), recurso);
+        return new Acao(pos(ctx), simbolo(ctx.getStart()), List.of(expr(ctx.expressao())), recurso);
     }
 
     @Override
@@ -194,11 +201,15 @@ public class ASTBuilder extends QuenyaParserBaseVisitor<No> {
         return visit(ctx.expressaoOu());
     }
 
-    // Associatividade a esquerda: a - b - c vira (a - b) - c
+    
     private Expressao encadear(ParserRuleContext ctx, List<? extends ParserRuleContext> operandos) {
         Expressao acumulada = expr(operandos.get(0));
         for (int i = 1; i < operandos.size(); i++) {
-            String operador = ctx.getChild(2 * i - 1).getText();
+            ParseTree filho = ctx.getChild(2 * i - 1);
+            
+            String operador = filho instanceof TerminalNode terminal
+                    ? simbolo(terminal.getSymbol())
+                    : simbolo(((ParserRuleContext) filho).getStart());
             acumulada = new Binaria(acumulada.pos(), operador, acumulada, expr(operandos.get(i)));
         }
         return acumulada;
@@ -232,22 +243,23 @@ public class ASTBuilder extends QuenyaParserBaseVisitor<No> {
     @Override
     public No visitExpressaoUnaria(QuenyaParser.ExpressaoUnariaContext ctx) {
         if (ctx.expressaoPrimaria() != null) return visit(ctx.expressaoPrimaria());
-        return new Unaria(pos(ctx), ctx.getStart().getText(), expr(ctx.expressaoUnaria()));
+        return new Unaria(pos(ctx), simbolo(ctx.getStart()), expr(ctx.expressaoUnaria()));
     }
 
     @Override
     public No visitExpressaoPrimaria(QuenyaParser.ExpressaoPrimariaContext ctx) {
-        String inicio = ctx.getStart().getText();
+        String inicio = ctx.getStart().getText();     // texto real: nome de variavel/funcao
+        String token = simbolo(ctx.getStart());       // nome simbolico: operacao/tipo
         Optional<String> largura = Optional.ofNullable(ctx.largura()).map(l -> l.INT_LITERAL().getText());
 
         if (ctx.DIGITAL_READ() != null || ctx.ANALOG_READ() != null) {
-            return new LeituraPino(pos(ctx), inicio, ctx.ID().getText());
+            return new LeituraPino(pos(ctx), token, ctx.ID().getText());
         }
         if (ctx.TIME_TYPE() != null) {
-            return new Tempo(pos(ctx), ctx.INT_LITERAL(0).getSymbol().getText(), ctx.INT_LITERAL(1).getText());
+            return new Tempo(pos(ctx), ctx.INT_LITERAL(0).getText(), ctx.INT_LITERAL(1).getText());
         }
         if (ctx.INT_TYPE() != null || ctx.BYTE_TYPE() != null || ctx.FLOAT() != null) {
-            return new Conversao(pos(ctx), inicio, largura, expr(ctx.expressao(0)));
+            return new Conversao(pos(ctx), token, largura, expr(ctx.expressao(0)));
         }
         if (ctx.BIT_NOT() != null || ctx.BIT_AND() != null || ctx.BIT_OR() != null
                 || ctx.BIT_XOR() != null || ctx.SHIFT_LEFT() != null || ctx.SHIFT_RIGHT() != null) {
@@ -255,7 +267,7 @@ public class ASTBuilder extends QuenyaParserBaseVisitor<No> {
             for (QuenyaParser.ExpressaoContext e : ctx.expressao()) {
                 operandos.add(expr(e));
             }
-            return new OperacaoBit(pos(ctx), inicio, largura.orElseThrow(), operandos);
+            return new OperacaoBit(pos(ctx), token, largura.orElseThrow(), operandos);
         }
         if (ctx.ID() != null) {
             if (ctx.LPAREN() != null) return new Chamada(pos(ctx), inicio, argumentos(ctx.listaArgumentos()));
@@ -265,7 +277,6 @@ public class ASTBuilder extends QuenyaParserBaseVisitor<No> {
         if (ctx.LPAREN() != null) return visit(ctx.expressao(0));
         if (ctx.LBRACK() != null) return new Vetor(pos(ctx), argumentos(ctx.listaArgumentos()));
 
-        String categoria = QuenyaParser.VOCABULARY.getSymbolicName(ctx.getStart().getType());
-        return new Literal(pos(ctx), categoria, ctx.getText());
+        return new Literal(pos(ctx), token, ctx.getText());
     }
 }
