@@ -35,7 +35,7 @@ Compilador da linguagem Quenya 1.0 para Arduino C++, em Java e ANTLR 4.
 
 ## Resumo
 
-Trabalho de Compiladores em dupla: um compilador construído por etapas, do texto Quenya até uma representação pronta para gerar código. Estão prontos o léxico, o sintático e a AST. A análise semântica é a próxima etapa; a geração de Arduino C++ fica fora do escopo previsto.
+Trabalho de Compiladores em dupla: um compilador construído por etapas, do texto Quenya até a análise semântica. Estão prontos o léxico, o sintático, a AST e a análise semântica (resolução de nomes e verificação de tipos, com 69 testes unitários em JUnit 5). A geração de Arduino C++ fica fora do escopo previsto.
 
 ## Contexto
 
@@ -73,7 +73,7 @@ Tempo estimado: 10 minutos.
 
 | Item | Versão testada |
 | :--- | :--- |
-| Sistema operacional | Linux ou macOS |
+| Sistema operacional | Windows, Linux ou macOS |
 | JDK e Maven | 21 e 3.9 (o NetBeans já inclui o Maven) |
 | Git | 2.40 ou superior |
 
@@ -160,7 +160,8 @@ Dados sensíveis ou grandes não ficam no repositório; o comando de obtenção 
 quenia/
 ├── CompiladorQuenya/
 │   ├── src/main/antlr4/   QuenyaLexer.g4 e QuenyaParser.g4
-│   ├── src/main/java/     Main.java e ast/
+│   ├── src/main/java/     Main.java, ast/ e analise/semantica/
+│   ├── src/test/java/     testes unitários em JUnit 5 (nomes e tipos)
 │   └── exemplos/ast/      programas das demonstrações
 ├── docs/                  notas por etapa, evidências e uso de IA
 ├── scripts/               verificação local e árvore em janela
@@ -195,7 +196,7 @@ Prazo da etapa 4: 18/12/2026.
 - [x] Etapa 1: léxico ([v0.1.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.1.0))
 - [x] Etapa 2: sintático ([v0.2.0](https://github.com/proffbgoncalves/quenia/releases/tag/v0.2.0))
 - [x] Etapa 3: AST
-- [ ] Etapa 4: análise semântica
+- [x] Etapa 4: análise semântica
 - [ ] Etapa 5: representação para geração de código
 
 ## Como citar
@@ -246,7 +247,7 @@ Dúvidas e pedidos de ajuda: veja [SUPPORT.md](SUPPORT.md).
 <table>
   <tr>
     <td align="center"><a href="https://github.com/pedroiff0"><img src="https://github.com/pedroiff0.png?size=120" width="96" height="96" alt="Pedro Henrique Rocha de Andrade" /><br /><sub><b>Pedro Henrique Rocha de Andrade</b></sub></a><br />Autor e mantenedor</td>
-    <td align="center"><a href="https://github.com/JoanaFelizardo"><img src="https://github.com/JoanaFelizardo.png?size=120" width="96" height="96" alt="Joana Felizardo" /><br /><sub><b>Joana Felizardo</b></sub></a><br />Autora</td>
+    <td align="center"><a href="https://github.com/JoanaFelizardo"><img src="https://github.com/JoanaFelizardo.png?size=120" width="96" height="96" alt="Joana Felizardo" /><br /><sub><b>Joana Felizardo</b></sub></a><br />Autora e mantenedora</td>
   </tr>
 </table>
 
@@ -301,12 +302,6 @@ SOFTWARE.
 
 <div align="center">
 
-<img src="https://api.iconify.design/mdi/star-shooting.svg?color=%23c678dd" width="20" valign="middle" /> *"Keep looking up."*
-
-<img src="https://raw.githubusercontent.com/pedroiff0/pedroiff0/main/assets/pedroiff0.gif" width="480" alt="pedroiff0" />
-
-<br>
-
-<!-- <sub>© 2026 Pedro Rocha — Computer Engineering & Computational Astrophysics · IFF / PIBIC-CNPq, made with <img src="https://api.iconify.design/mdi/coffee-outline.svg?color=%23c678dd" width="22" valign="middle" />, <img src="https://api.iconify.design/mdi/code-tags.svg?color=%23c678dd" width="22" valign="middle" /> and <img src="https://api.iconify.design/mdi/star-four-points-outline.svg?color=%23c678dd" width="22" valign="middle" /> by Pedro Henrique Rocha de Andrade</sub> -->
+<sub>© 2026 Pedro Henrique Rocha de Andrade e Joana Felizardo · Engenharia de Computação · IFF</sub>
 
 </div>
